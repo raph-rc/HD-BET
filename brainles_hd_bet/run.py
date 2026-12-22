@@ -1,17 +1,13 @@
 import importlib.util
 import os
-
 import numpy as np
 import SimpleITK as sitk
 import torch
-
 from brainles_hd_bet.data_loading import load_and_preprocess, save_segmentation_nifti
 from brainles_hd_bet.predict_case import predict_case_3D_net
-from brainles_hd_bet.utils import (
-    SetNetworkToVal,
+from brainles_hd_bet.utils import ( SetNetworkToVal,
     get_params_fname,
-    maybe_download_parameters,
-    postprocess_prediction,
+    maybe_download_parameters, postprocess_prediction,
 )
 
 file_abspath = os.path.dirname(os.path.abspath(__file__))
@@ -50,8 +46,7 @@ def run_hd_bet(
     :param do_tta: whether to do test time data augmentation by mirroring along all axes. Default: True. If you use
     CPU you may want to turn that off to speed things up
     :return:
-    """
-    # fallback to CPU if CUDA is not available
+    """ # fallback to CPU if CUDA is not available
     if not torch.cuda.is_available() and device != "cpu":
         device = "cpu"
 
@@ -100,7 +95,7 @@ def run_hd_bet(
 
     params = []
     for p in list_of_param_files:
-        params.append(torch.load(p, map_location=lambda storage, loc: storage))
+        params.append(torch.load(p, map_location=lambda storage, loc: storage, weights_only=False))
 
     for in_fname, out_fname in zip(mri_fnames, output_fnames):
         mask_fname = out_fname[:-7] + "_mask.nii.gz"
