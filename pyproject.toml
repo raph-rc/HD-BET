@@ -7,7 +7,7 @@ enable = true
 
 [tool.poetry]
 name = "brainles_hd_bet"
-version = "0.0.0" # will be overwritten by poetry-dynamic-versioning but needs to be set
+version = "0.0.10" # will be overwritten by poetry-dynamic-versioning but needs to be set
 description = "TODO."
 license = "AGPL-3.0"
 repository = "https://github.com/BrainLesion/HD-BET"
